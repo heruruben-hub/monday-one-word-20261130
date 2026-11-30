@@ -18,6 +18,8 @@ def main() -> None:
     assert isinstance(WORD, str), "word must be a string"
     assert 1 <= len(WORD) <= 20, f"word must be 1-20 chars, got {len(WORD)}"
     assert not any(ch.isspace() for ch in WORD), "word must contain no whitespace"
+    # A replacement name reads as one pronounceable word, not a compound.
+    assert WORD.isalpha(), "word must be letters only"
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
